@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Society Protocol for Dummies — a village square, a fixed pie, and a door out</title>
+<meta name="description" content="Society Protocol explained simply: Outpost accounts, soulbound badges, SPEC, Energy, Value Functions and the Portal. Entry for the December 2026 Creative Contest, SP for Dummies.">
+<style>
+:root{--bg:#0b1020;--card:#141b33;--ink:#eef1ff;--mut:#a7b0d8;--acc:#ffd166;--acc2:#6ee7b7;--acc3:#93c5fd;--line:#2a3560}
+*{box-sizing:border-box}body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--bg);color:var(--ink);line-height:1.65}
+.wrap{max-width:860px;margin:0 auto;padding:28px 20px 70px}
+.kicker{font-family:system-ui,sans-serif;letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--acc)}
+h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:10px 0 14px}
+h2{font-size:28px;margin:44px 0 10px;color:#fff}h3{font-family:system-ui,sans-serif;margin:22px 0 6px}
+p,li{font-size:18px;color:#dbe1ff}.mut{color:var(--mut);font-size:15px;font-family:system-ui,sans-serif}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.big{font-size:34px}.tag{display:inline-block;font-family:system-ui,sans-serif;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:3px 10px;color:var(--acc2)}
+table{width:100%;border-collapse:collapse;font-family:system-ui,sans-serif;font-size:15px}td,th{border-bottom:1px solid var(--line);padding:10px;text-align:left}
+.bar{display:flex;height:44px;border-radius:12px;overflow:hidden;font-family:system-ui,sans-serif;font-weight:700;color:#10142a;margin:14px 0}
+.bar div{display:flex;align-items:center;justify-content:center;transition:width .3s;min-width:0;white-space:nowrap;overflow:hidden}
+input[type=range]{width:100%;accent-color:var(--acc)}
+button{font-family:system-ui,sans-serif;background:var(--acc);border:0;border-radius:999px;padding:10px 18px;font-weight:700;cursor:pointer}
+.q button{background:#1d2750;color:var(--ink);border:1px solid var(--line);margin:4px}
+a{color:var(--acc3)} .warn{border-left:4px solid var(--acc);padding-left:14px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding-top:18px}
+</style></head><body><div class="wrap">
+<div class="kicker">SP for Dummies · December 2026 Creative Contest entry</div>
+<h1>Society Protocol, explained like a village</h1>
+<p><strong>One sentence:</strong> Society Protocol is trying to give online communities the things a good village has always had — a square where people are known, a shared notebook nobody can quietly rewrite, a fair way to divide standing, written rules, and a door you can walk out of.</p>
+<p class="mut">Disclosure: this page is an entry in the Society Protocol Creative Contest (December 2026, SP for Dummies), prepared with AI assistance and checked against the public docs at docs.societyprotocol.io on 28 December 2026. It may win a USDC prize if selected. Not financial advice, not an invitation to buy any token.</p>
+
+<h2>1. The problem: a wallet is just a key</h2>
+<p>On most of crypto, your identity is a wallet address. A wallet proves you hold a key. It says nothing about who you are, what you have done, or whether you are one person or one person with a thousand wallets. Communities built on keys alone get farmed by bots and captured by whoever buys the most tokens.</p>
+<p>Society Protocol starts by splitting two questions that other systems mash together:</p>
+<div class="grid">
+<div class="card"><div class="big">👤</div><h3>WHO?</h3><p>Accounts and badges decide who is a real, known participant — and who gets invited when a new community instance launches.</p></div>
+<div class="card"><div class="big">⚖️</div><h3>HOW MUCH?</h3><p>SPEC holdings decide how much starting Energy — standing — each account receives in that new instance.</p></div>
+</div>
+<p>Reputation answers <em>who</em>. Stored contribution answers <em>how much</em>. Neither one alone gets to rule.</p>
+
+<h2>2. What exists today: the Web3 Outpost</h2>
+<p>The finished vision is years away. What you can actually use today is the <strong>Web3 Outpost</strong> at app.societyprotocol.io — think of it as the village square and registry office built before the village itself. It runs on Ethereum and has three working parts:</p>
+<div class="grid">
+<div class="card"><span class="tag">Accounts</span><h3>One main account</h3><p>Your wallet gets a profile with a history. The point is continuity: one account that accumulates relationships and contributions over years, instead of a fresh anonymous key every week.</p></div>
+<div class="card"><span class="tag">Badges</span><h3>Receipts you can't sell</h3><p>Badges are ERC-1155 credentials recording roles and contributions — Governor, Contributor, contest winner. Most official badges are <strong>soulbound</strong>: locked to your account, impossible to transfer or sell. A bought reputation is no reputation.</p></div>
+<div class="card"><span class="tag">SPEC</span><h3>Stored contribution</h3><p>SPEC is an ERC-20 token with a fixed supply of 10 billion. It stores measurable economic contribution. Locking SPEC also opens VIP rooms — quieter channels for committed members.</p></div>
+</div>
+<p class="warn"><strong>Governance twist:</strong> SPEC does <em>not</em> vote on execution. Decisions are made by Governor-badge holders — named, accountable people — while SPEC holders run parallel feedback votes. That is deliberate: token voting is how treasuries get captured by whales and sybils.</p>
+
+<h2>3. The future design, in four pieces</h2>
+<h3>📓 The Timeline — one shared notebook</h3>
+<p>Every accepted event in a community — an Energy transfer, a rule action, a governance decision — is written into one ordered history. The <em>state</em> (who holds what, who belongs) is just what the notebook adds up to. Nobody keeps a private version.</p>
+<h3>🥧 Energy — a fixed pie that only moves</h3>
+<p>Standing inside a community is called Energy, and the total is always 100%. It is never printed and never destroyed; it only moves between people. That one rule changes everything: <strong>every reward has a payer.</strong> If you gain standing, someone else's share shrank — so the community has to mean it.</p>
+<div class="card"><h3>Try it: reward Ana</h3>
+<p class="mut">A village of three. Drag the slider to give Ana more standing for work the village values. Watch where it comes from.</p>
+<div class="bar"><div id="bA" style="background:#ffd166;width:34%">Ana 34%</div><div id="bB" style="background:#6ee7b7;width:33%">Ben 33%</div><div id="bC" style="background:#93c5fd;width:33%">Cia 33%</div></div>
+<input type="range" id="rng" min="34" max="70" value="34" aria-label="Ana share">
+<p id="pieMsg" class="mut">Total is always 100%. Nothing is printed.</p></div>
+<h3>📜 Value Functions — the written rules</h3>
+<p>A fixed pie does not decide who deserves a bigger slice. Communities write that down as small programs called Value Functions: <em>Parenting</em> (who may join — an existing member stakes standing on inviting you), <em>Hunting</em> (who does the work of keeping the record), <em>Property</em> (who owns what), <em>Curation</em> (what counts as a contribution), <em>Governance</em> (how decisions are made). Different communities, different rules — same secure core, like Linux distributions on one kernel.</p>
+<h3>🚪 The Portal — a real door out</h3>
+<p>Exit is a designed feature, not a betrayal. If you no longer trust the notebook keeper, the rules, or the neighbours, you can leave through the Portal with your history intact. A community you cannot leave is not a community; it is a trap with good branding.</p>
+
+<h2>4. Today vs. tomorrow — honestly</h2>
+<table><tr><th>Exists today</th><th>Still being built</th></tr>
+<tr><td>Outpost accounts on Ethereum</td><td>Synchronized State instances</td></tr>
+<tr><td>Soulbound ERC-1155 badges</td><td>Energy and the Timeline</td></tr>
+<tr><td>SPEC token (10B fixed supply), VIP lockups</td><td>Value Functions running a live community</td></tr>
+<tr><td>Governor-badge governance + SPEC feedback votes</td><td>Genesis Energy distribution at instance launch</td></tr>
+<tr><td>Monthly creative contests like this one</td><td>The Portal exit, at scale</td></tr></table>
+<p>Anyone who tells you the whole thing is finished is selling something. The Outpost is real; the rest is a multi-year research and engineering program with a public roadmap.</p>
+
+<h2>5. Why a creative contest fits</h2>
+<p>This contest is the protocol in miniature. A creator makes something useful. The community judges it. The winner can be recorded with a soulbound badge — a receipt that cannot be bought afterwards. Contribution, judgement, memory: that loop is the entire idea, running today at small scale while the big machinery is built.</p>
+
+<div class="card q"><h3>Quick check — did it land?</h3>
+<p>Who decides execution in the SP DAO today?</p>
+<button onclick="ans(this,false)">Whoever holds the most SPEC</button>
+<button onclick="ans(this,true)">Governor-badge holders</button>
+<button onclick="ans(this,false)">The newest wallet</button>
+<p id="qMsg" class="mut"></p></div>
+
+<h2>The village, in one breath</h2>
+<p>A square where you are known (Outpost). Receipts you cannot sell (badges). Stored contribution that measures how much, never who (SPEC). One notebook (Timeline), a pie that never grows (Energy), written rules (Value Functions), and a door out (Portal). That is Society Protocol — no key required to understand it.</p>
+
+<footer><p class="mut">Sources checked 28 Dec 2026: <a href="https://docs.societyprotocol.io">docs.societyprotocol.io</a> (Concepts, Badges, SPEC Token, Governance), <a href="https://app.societyprotocol.io">app.societyprotocol.io</a>, December 2026 Creative Contest announcement (1,500 USDC; SP for Dummies / Best Video / Best Article; closes 31 Dec 2026 23:59 AoE). Participant-made explainer, not an official Society Protocol page.</p></footer>
+</div>
+<script>
+const r=document.getElementById('rng');
+function upd(){const a=+r.value,rest=100-a,b=Math.round(rest/2),c=rest-b;
+bA.style.width=a+'%';bB.style.width=b+'%';bC.style.width=c+'%';
+bA.textContent='Ana '+a+'%';bB.textContent='Ben '+b+'%';bC.textContent='Cia '+c+'%';
+pieMsg.textContent=a===34?'Total is always 100%. Nothing is printed.':'Ana gained '+(a-34)+' points — paid by Ben and Cia, not printed from nothing. Total still 100%.';}
+r.addEventListener('input',upd);upd();
+function ans(el,ok){qMsg.textContent=ok?'Correct. Governors execute; SPEC holders give parallel feedback.':'Not quite — SPEC deliberately does not execute. Try again.';}
+</script></body></html>
